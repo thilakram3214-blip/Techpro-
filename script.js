@@ -1,4 +1,4 @@
-
+<script src="script.js"></script>
 function showCode() {
     const code = document.getElementById("code").value;
     const output = document.getElementById("output");
