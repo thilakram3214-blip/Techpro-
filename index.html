@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechPro AI Coder</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: white;
+  text-align: center;
+}
+header { padding: 30px 15px; }
+h1 { color: #00d5ff; }
+main { padding: 20px; }
+textarea {
+  width: 90%;
+  height: 180px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #14263d;
+  color: white;
+}
+button {
+  padding: 12px 25px;
+  margin: 15px;
+  background: #00bde8;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+#output {
+  margin: 15px auto;
+  padding: 15px;
+  max-width: 90%;
+  background: #14263d;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>TECHPRO AI CODER</h1>
+<p>Intelligent Coding Platform</p>
+</header>
+<main>
+<h2>Welcome to TechPro AI</h2>
+<p>Write your code below</p>
+<textarea id="code" placeholder="Enter your code here..."></textarea>
+<br>
+<button onclick="showCode()">Run Preview</button>
+<pre id="output">Your output will appear here.</pre>
+</main>
+<script>
+function showCode() {
+  document.getElementById("output").textContent =
+  document.getElementById("code").value;
+}
+</script>
+</body>
+</html>
