@@ -51,6 +51,11 @@ function findBugs() {
 }
 
 function clearCode() {
+function fixCode() {
+    askAI(
+        "Fix the errors in this code. Return the complete corrected code and explain what you fixed:"
+    );
+}   
     codeInput.value = "";
     output.textContent = "Welcome to TechPro AI!";
 }
