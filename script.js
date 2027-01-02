@@ -7,7 +7,7 @@ async function askAI(task) {
     const code = codeInput.value.trim();
 
     if (!code) {
-        output.textContent = "Please enter your code or question first.";
+        output.textContent = "Please enter your code first.";
         return;
     }
 
@@ -33,8 +33,7 @@ async function askAI(task) {
         output.textContent = data.answer || "No answer received.";
 
     } catch (error) {
-        output.textContent =
-            "Connection error: " + error.message;
+        output.textContent = "Connection error: " + error.message;
     }
 }
 
@@ -43,19 +42,18 @@ function generateCode() {
 }
 
 function explainCode() {
-    askAI("Explain this code clearly, step by step:");
+    askAI("Explain this code step by step:");
 }
 
 function findBugs() {
     askAI("Find bugs in this code and suggest corrections:");
 }
 
-function clearCode() {
 function fixCode() {
-    askAI(
-        "Fix the errors in this code. Return the complete corrected code and explain what you fixed:"
-    );
-}   
+    askAI("Fix all errors in this code. Return the complete corrected code and explain the changes:");
+}
+
+function clearCode() {
     codeInput.value = "";
     output.textContent = "Welcome to TechPro AI!";
 }
