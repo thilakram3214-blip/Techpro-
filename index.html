@@ -1,69 +1,102 @@
-</main>
-
-<script src="script.js"></script>
-</body>
-</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TechPro AI Coder</title>
+
 <style>
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #071426;
-  color: white;
-  text-align: center;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: white;
+    text-align: center;
 }
-header { padding: 30px 15px; }
-h1 { color: #00d5ff; }
-main { padding: 20px; }
+
+header {
+    padding: 25px;
+    background: #10243d;
+}
+
+h1 {
+    color: #00d5ff;
+}
+
+main {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
 textarea {
-  width: 90%;
-  height: 180px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #14263d;
-  color: white;
+    width: 95%;
+    height: 220px;
+    padding: 12px;
+    background: #14263d;
+    color: white;
+    border: 1px solid #00bde8;
+    border-radius: 10px;
+    font-size: 16px;
 }
+
 button {
-  padding: 12px 25px;
-  margin: 15px;
-  background: #00bde8;
-  border: 0;
-  border-radius: 8px;
-  font-weight: bold;
+    padding: 13px 20px;
+    margin: 8px;
+    background: #00bde8;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
 }
+
 #output {
-  margin: 15px auto;
-  padding: 15px;
-  max-width: 90%;
-  background: #14263d;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+    background: #14263d;
+    padding: 20px;
+    min-height: 100px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+    border-radius: 10px;
+}
+
+footer {
+    padding: 20px;
+    color: #aaa;
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>TECHPRO AI CODER</h1>
-<p>Intelligent Coding Platform</p>
+    <h1>TECHPRO AI CODER</h1>
+    <p>Your Intelligent AI Coding Assistant</p>
 </header>
+
 <main>
-<h2>Welcome to TechPro AI</h2>
-<p>Write your code below</p>
-<textarea id="code" placeholder="Enter your code here..."></textarea>
-<br>
-<button onclick="showCode()">Run Preview</button>
-<pre id="output">Your output will appear here.</pre>
+    <h2>Welcome to TechPro AI</h2>
+
+    <textarea id="code"
+    placeholder="Ask TechPro AI to generate code, explain code, or find bugs..."></textarea>
+
+    <br>
+
+    <button onclick="generateCode()">Generate Code</button>
+    <button onclick="explainCode()">Explain Code</button>
+    <button onclick="findBugs()">Find Bugs</button>
+    <button onclick="clearCode()">Clear</button>
+
+    <h2>AI Response</h2>
+
+    <pre id="output">Welcome! Your AI response will appear here.</pre>
 </main>
-<script>
-function showCode() {
-  document.getElementById("output").textContent =
-  document.getElementById("code").value;
-}
-</script>
+
+<footer>
+    Developed by TechPro AI Technologies
+</footer>
+
+<script src="script.js"></script>
+
 </body>
 </html>
