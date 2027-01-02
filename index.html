@@ -1,65 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechPro AI Coder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #071426;
-    color: white;
-    text-align: center;
-}
+    <title>TechPro AI Coder</title>
 
-header {
-    padding: 25px;
-    background: #10243d;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-h1 {
-    color: #00d5ff;
-}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #071426;
+            color: white;
+        }
 
-main {
-    max-width: 850px;
-    margin: 30px auto;
-    padding: 20px;
-}
+        header {
+            background: #10243d;
+            padding: 22px;
+            text-align: center;
+            border-bottom: 1px solid #00bde8;
+        }
 
-textarea {
-    width: 95%;
-    height: 220px;
-    padding: 12px;
-    background: #14263d;
-    color: white;
-    border: 1px solid #00bde8;
-    border-radius: 10px;
-    font-size: 16px;
-}
-<button onclick="askAI('Refactor this code to make it cleaner, faster and easier to maintain while preserving its functionality:')">
-    Refactor Code
-</button>
+        header h1 {
+            color: #00d5ff;
+            margin: 0;
+        }
 
+        header p {
+            color: #c5d5e5;
+        }
 
+        main {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 15px;
+        }
 
-#output {
-    background: #14263d;
-    padding: 20px;
-    min-height: 100px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    text-align: left;
-    border-radius: 10px;
-}
+        .panel {
+            background: #10243d;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
 
-footer {
-    padding: 20px;
-    color: #aaa;
-}
-</style>
+        h2 {
+            color: #00d5ff;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 260px;
+            padding: 15px;
+            background: #071426;
+            color: white;
+            border: 1px solid #00bde8;
+            border-radius: 8px;
+            font-size: 15px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        select {
+            padding: 12px;
+            width: 100%;
+            margin: 10px 0;
+            background: #071426;
+            color: white;
+            border: 1px solid #00bde8;
+            border-radius: 8px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 13px 10px;
+            background: #007fa3;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #00a9d6;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .secondary {
+            background: #344b66;
+        }
+
+        #output {
+            background: #071426;
+            border: 1px solid #00bde8;
+            border-radius: 8px;
+            padding: 18px;
+            min-height: 180px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            text-align: left;
+            line-height: 1.6;
+            font-family: Consolas, monospace;
+        }
+
+        .status {
+            color: #00d5ff;
+            min-height: 22px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #aab8c8;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 10px;
+            }
+
+            textarea {
+                min-height: 220px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -70,22 +149,89 @@ footer {
 </header>
 
 <main>
-    <h2>Welcome to TechPro AI</h2>
 
-    <textarea id="code"
-    placeholder="Ask TechPro AI to generate code, explain code, or find bugs..."></textarea>
+    <section class="panel">
+        <h2>AI Coding Workspace</h2>
 
-    <br>
+        <p>
+            Enter your coding question, instructions, or code below.
+            Then select an AI feature.
+        </p>
 
-    <button onclick="generateCode()">Generate Code</button>
-    <button onclick="explainCode()">Explain Code</button>
-    <button onclick="findBugs()">Find Bugs</button>
-    <button onclick="askAI('Fix this code and return the corrected version:')">Fix Code</button>
-    <button onclick="clearCode()">Clear</button>
+        <textarea
+            id="code"
+            placeholder="Example: Create a Python calculator program.
 
-    <h2>AI Response</h2>
+Or paste your existing code here..."
+        ></textarea>
 
-    <pre id="output">Welcome! Your AI response will appear here.</pre>
+        <label for="targetLanguage">Conversion target language:</label>
+
+        <select id="targetLanguage">
+            <option value="Python">Python</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Java">Java</option>
+            <option value="C">C</option>
+            <option value="C++">C++</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="TypeScript">TypeScript</option>
+            <option value="PHP">PHP</option>
+            <option value="SQL">SQL</option>
+        </select>
+
+        <h2>12 AI Coding Features</h2>
+
+        <div class="buttons">
+
+            <button data-task="chat">AI Chat</button>
+
+            <button data-task="generate">Generate Code</button>
+
+            <button data-task="explain">Explain Code</button>
+
+            <button data-task="bugs">Find Bugs</button>
+
+            <button data-task="fix">Fix Code</button>
+
+            <button data-task="refactor">Refactor Code</button>
+
+            <button data-task="tests">Generate Tests</button>
+
+            <button data-task="comments">Add Comments</button>
+
+            <button data-task="convert">Convert Code</button>
+
+            <button data-task="bigO">Big-O Analysis</button>
+
+            <button data-task="review">Code Review</button>
+
+            <button data-task="optimize">Optimize Code</button>
+
+        </div>
+
+        <div class="buttons">
+            <button class="secondary" id="clearButton">Clear</button>
+            <button class="secondary" id="copyButton">Copy AI Response</button>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>AI Response</h2>
+
+        <p id="status" class="status">
+            TechPro AI is ready.
+        </p>
+
+        <pre id="output">Welcome to TechPro AI Coder!
+
+Enter a coding question or paste your code.
+Choose one of the 12 AI features to begin.</pre>
+
+    </section>
+
 </main>
 
 <footer>
