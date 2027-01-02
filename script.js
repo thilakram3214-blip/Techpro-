@@ -135,6 +135,23 @@ async function askAI(taskName) {
         }
 
         output.textContent = data.answer;
+       // Send bug reports and code reviews to Zapier
+if (["bugs", "fix", "review"].includes(taskName)) {
+    fetch("https://hooks.zapier.com/hooks/catch/29972093/4izlags/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            task: taskName,
+            user_input: userInput,
+            ai_response: data.answer,
+            page_url: window.location.href
+        })
+    }).catch(error => {
+        console.error("Zapier notification failed:", error);
+    });
+}
 
         statusText.textContent =
             "TechPro AI completed your request.";
